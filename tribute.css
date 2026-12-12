@@ -1,0 +1,340 @@
+.hero {
+  isolation: isolate;
+  padding-block: 112px 60px;
+  background:
+    radial-gradient(ellipse at 80% 40%, #244753, transparent 63%),
+    linear-gradient(#08161f, var(--bg));
+}
+.hero button,
+#viewer button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+.hero svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.toolbar,
+.tools,
+.toolbar button,
+.actions,
+#candle,
+#links {
+  display: flex;
+  align-items: center;
+}
+.toolbar {
+  position: absolute;
+  inset: 0 6% auto;
+  height: 82px;
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+  z-index: 3;
+  font-size: 15px;
+}
+#links {
+  gap: clamp(18px, 3vw, 54px);
+}
+#links a {
+  text-decoration: none;
+  padding: 10px 0;
+}
+#links a:hover,
+.toolbar button:hover {
+  color: var(--gold);
+}
+.toolbar button {
+  min-height: 44px;
+  gap: 10px;
+}
+#music {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--gold);
+  font-size: 14px;
+}
+#share {
+  justify-content: center;
+  width: 44px;
+  margin-inline-end: -10px;
+}
+.tools {
+  gap: 22px;
+}
+.bars {
+  height: 21px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.bars i {
+  width: 2px;
+  height: 8px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.bars i:nth-child(2) {
+  height: 19px;
+  animation-delay: -0.4s;
+}
+.bars i:nth-child(3) {
+  height: 14px;
+  animation-delay: -0.8s;
+}
+.bars i:last-child {
+  animation-delay: -0.2s;
+}
+[aria-pressed="true"] .bars i {
+  animation-name: pulse;
+  animation-duration: 0.6s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes pulse {
+  from {
+    transform: scaleY(0.4);
+  }
+  to {
+    transform: scaleY(1.25);
+  }
+}
+.portrait {
+  width: min(100%, 68svh, 650px);
+  animation: appear 0.9s both;
+}
+.hero .portrait {
+  cursor: zoom-in;
+}
+.hero .hero-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-copy {
+  animation: appear 0.85s 0.12s both;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero h1 {
+  margin-bottom: 24px;
+}
+.life-dates {
+  gap: 0;
+}
+.life-dates > div + div {
+  border-inline-start: 1px solid #dec49655;
+  padding-inline-start: clamp(14px, 2.3vw, 42px);
+  margin-inline-start: clamp(14px, 2.3vw, 42px);
+}
+#days {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 15px 0 26px;
+}
+#days strong {
+  color: var(--gold);
+  font-weight: 400;
+  font-size: 18px;
+}
+.actions {
+  gap: 44px;
+  flex-wrap: wrap;
+}
+#candle {
+  width: 52px;
+}
+#candle, #music, .actions .down-link {
+  height: 52px;
+  justify-content: center;
+  border-radius: 12px;
+  color: var(--gold);
+  background: #edcb9212;
+  border: 1px solid #edcb9255;
+  transition: box-shadow .45s, background .45s, color .45s;
+}
+#candle svg {
+  width: 32px;
+  height: 38px;
+  overflow: visible;
+}
+#candle:hover, #music:hover, .actions .down-link:hover {
+  box-shadow: 0 0 22px #ffc87740;
+}
+#candle[aria-pressed="true"] {
+  color: #fff3cd;
+  background: radial-gradient(circle at 50% 32%, #ffbf52aa, #99521d55 86%);
+  border-color: #ffd78c;
+  box-shadow: 0 -4px 15px #ffcb65a8, 0 -9px 38px 7px #ff9e3299, 0 -12px 76px 16px #ff922246;
+}
+#candle[aria-pressed="true"] .flame {
+  fill: #fff5cf;
+  stroke: #ffde83;
+  transform-origin: 12px 13px;
+  animation: flicker 0.8s alternate infinite;
+  filter: drop-shadow(0 0 3px #fff6b5) drop-shadow(0 0 9px #ff9c12);
+}
+@keyframes flicker {
+  to {
+    transform: rotate(7deg) scale(0.92, 1.07);
+  }
+}
+#music, .actions .down-link {
+  margin: 0;
+  padding: 0 var(--action-padding, 16px);
+  font-size: var(--action-size, 14px);
+  white-space: nowrap;
+  gap: 7px;
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.stars i {
+  position: absolute;
+  background: #ffe3a3;
+  border-radius: 100%;
+  box-shadow: 0 0 7px #feba68;
+  animation: drift 8s infinite alternate ease-in-out;
+}
+@keyframes drift {
+  from {
+    opacity: 0.08;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 0.68;
+    transform: translateY(-24px);
+  }
+}
+#notice:not(:empty) {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #173442;
+  padding: 10px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  z-index: 5;
+  width: max-content;
+  max-width: 92%;
+}
+#viewer {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 100vw;
+  max-height: 100dvh;
+  overflow: hidden;
+  cursor: zoom-out;
+}
+#viewer::backdrop {
+  background: #030b11f5;
+}
+#viewer img {
+  display: block;
+  width: min(100vw, 100dvh);
+  height: auto;
+}
+#viewer button {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0b1b24db;
+  color: white;
+  font-size: 30px;
+  line-height: 1;
+}
+body:has(#viewer[open]) {
+  overflow: hidden;
+}
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    padding: 92px 22px 32px;
+    gap: 30px;
+  }
+  .toolbar {
+    height: 62px;
+  }
+  #links {
+    font-size: clamp(13px, 3.6vw, 15px);
+    gap: clamp(10px, 4vw, 24px);
+  }
+  .tools {
+    gap: 12px;
+  }
+  .portrait {
+    width: min(88%, 40svh, 400px);
+  }
+  .hero-copy {
+    text-align: center;
+  }
+  .hero-copy .eyebrow,
+  .life-dates,
+  .actions {
+    justify-content: center;
+  }
+  .hero-copy .eyebrow {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .hero-copy .eyebrow::after {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero h1 {
+    font-size: clamp(30px, 8.6vw, 46px);
+    margin-bottom: 16px;
+  }
+  #days {
+    margin: 8px 0 22px;
+  }
+  .actions {
+    gap: clamp(19px, 15vw - 28px, 40px);
+    --action-padding: clamp(6px, 10vw - 29px, 16px);
+    --action-size: clamp(12px, 4vw - 1px, 14px);
+  }
+}
+@media (max-width: 390px), (min-width: 761px) and (max-width: 980px) {
+  .hero { padding-inline: 12px; }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .actions { gap: 34px; --action-padding: 7px; --action-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stars i {
+    opacity: 0.25;
+  }
+  .hero * {
+    animation: none !important;
+  }
+}
