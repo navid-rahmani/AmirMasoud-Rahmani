@@ -8,6 +8,8 @@
   <title>یادبود امیر مسعود رحمانی</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="tribute.css">
+  <link rel="stylesheet" href="details.css">
+  <script defer src="album.js"></script>
   <script defer src="tribute.js"></script>
 </head>
 <body>
@@ -20,24 +22,32 @@
         <button id="share" aria-label="اشتراک‌گذاری" title="اشتراک‌گذاری"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="M8 10.5l7-4M8 13.5l7 4"/></svg></button>
       </div>
     </div>
-    <button class="portrait" aria-label="نمایش عکس در اندازهٔ بزرگ" aria-haspopup="dialog">
-      <img class="hero-photo" src="assets/images/portrait.jpg" width="1280" height="1280"
-         alt="تصویر امیر مسعود رحمانی" fetchpriority="high">
-    </button>
+    <div class="album">
+      <button class="portrait" aria-label="بزرگ‌نمایی عکس" aria-haspopup="dialog">
+        <img class="current" src="assets/images/1.webp" alt="امیر مسعود رحمانی روی صندلی" fetchpriority="high">
+        <img src="assets/images/2.webp" alt="لبخند امیر مسعود در فضای سبز">
+        <img src="assets/images/3.webp" alt="چهرهٔ امیر مسعود رحمانی">
+      </button>
+      <div class="slides" role="group" aria-label="نمایش عکس‌ها">
+        <button aria-label="عکس اول" aria-current="true"></button><button aria-label="عکس دوم"></button><button aria-label="عکس سوم"></button>
+        <button id="auto" aria-label="توقف نمایش خودکار"></button>
+      </div>
+    </div>
     <div class="hero-copy">
       <span class="eyebrow"><i></i> به یاد و نام او</span>
       <h1>امیر مسعود رحمانی</h1>
       <div class="life-dates">
         <div>
-          <p class="date-label">تاریخ تولد</p>
+          <p class="date-label">آفریده</p>
           <time class="date" datetime="2002-09-25" dir="ltr">۱۳۸۱/۰۷/۰۳</time>
         </div>
         <div>
-          <p class="date-label">تاریخ وفات</p>
+          <p class="date-label">آرمیده</p>
           <time class="date" datetime="2025-12-16" dir="ltr">۱۴۰۴/۰۹/۲۵</time>
         </div>
       </div>
-      <p id="days"></p>
+      <button id="days" aria-controls="duration" aria-expanded="false"></button>
+      <div id="duration" hidden></div>
       <div class="actions">
       <button id="candle" aria-label="شمع یادبود" aria-pressed="false">
         <svg viewBox="0 0 24 28" aria-hidden="true"><path class="flame" d="M12 1c0 4-4 5-4 8a4 4 0 0 0 8 0c0-3-2-6-4-8Z"/><path d="M12 13v3M7 26V16h10v10M4 26h16"/></svg>
@@ -51,6 +61,8 @@
         </svg>
       </a>
       </div>
+      <label id="level" hidden>بلندی صدا <input id="volume" dir="ltr" type="range" min="0" max="100" value="55"></label>
+      <div id="total" aria-live="polite"></div>
     </div>
     <span id="notice" role="status"></span>
   </header>
