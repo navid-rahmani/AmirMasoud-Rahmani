@@ -1,6 +1,6 @@
 /* رسانه‌ها فقط در صورت وجود فایل محلی فعال می‌شوند؛ در غیر این صورت جای‌نگهدار باقی می‌ماند. */
 (async function () {
-  const images = document.querySelectorAll('img[src]');
+  const images = document.querySelectorAll('.photo-card img[src]');
   await Promise.all(Array.from(images, image => new Promise(resolve => {
     const show = () => { image.hidden = false; image.closest('.media-placeholder')?.classList.add('has-media'); resolve(); };
     const missing = () => { image.hidden = true; resolve(); };
