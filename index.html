@@ -9,24 +9,37 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="hero" id="top">
-    <div class="hero-image">
-      <img
-        class="hero-photo"
-        src="assets/images/portrait.jpg"
-        alt="تصویر یادبود امیر مسعود رحمانی"
-      >
-    </div>
-    </div>
-    <div class="hero-copy">
-      <span class="eyebrow"><i></i> به یاد و نام او</span>
-      <h1>امیر مسعود رحمانی</h1>
-      <p class="date-label">تاریخ وفات</p>
-      <time class="date" datetime="1404-09-25">۱۴۰۴/۰۹/۲۵</time>
-      <a class="down-link" href="#biography" aria-label="رفتن به زندگی‌نامه"></a>
-    </div>
-    <span class="hero-number" aria-hidden="true">یادش گرامی</span>
-  </header>
+  <header class="hero">
+        <div class="hero-inner">
+          <div class="hero-media">
+            <div class="media-placeholder hero-placeholder">
+              <span class="placeholder-icon">✦</span>
+              <span class="placeholder-text">تصویر یادبود</span>
+              <img
+                class="hero-photo"
+                src="assets/images/portrait.jpg"
+                alt="تصویر یادبود امیر مسعود رحمانی"
+                hidden
+              />
+            </div>
+          </div>
+          <div class="hero-content">
+            <p class="hero-kicker">یادبود و گرامیداشت</p>
+            <h1 class="hero-title">امیر مسعود رحمانی</h1>
+            
+            <div class="hero-dates">
+              <span>آفریده: ۲ مهر ۱۳۸۱</span>
+              <span class="date-separator">•</span>
+              <span>آرمیده: ۲۵ آذر ۱۴۰۴</span>
+            </div>
+  
+            <p class="hero-poem">
+              هرگز نمیرد آنکه دلش زنده شد به عشق<br>
+              ثبت است بر جریده‌ی عالم دوام ما
+            </p>
+          </div>
+        </div>
+      </header>
 
   <main>
     <section class="section biography" id="biography">
