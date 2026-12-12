@@ -1,3 +1,641 @@
 @charset "UTF-8";
-:root{color-scheme:dark;--bg:#171818;--surface:#202222;--stone:#85847d;--warm:#eeeae1;--gold:#b5a47b;--muted:#aaa9a2;--line:rgba(222,215,197,.16);font-family:Tahoma,"Segoe UI",Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--warm);line-height:1.9}a{color:inherit}.hero{min-height:100svh;position:relative;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;overflow:hidden;padding:clamp(24px,6vw,90px);gap:5vw;background:radial-gradient(ellipse at 25% 45%,#292a28 0,#1b1c1b 48%,#151616 100%)}.hero-image{height:min(72vh,690px);min-height:370px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(222,215,197,.24);background:linear-gradient(145deg,#343532,#252725 45%,#1c1e1d);overflow:hidden}.placeholder-mark{font-family:Georgia,serif;color:var(--gold);font-size:clamp(44px,7vw,84px);font-weight:300;z-index:1}.placeholder-label{z-index:1;letter-spacing:.18em;font-size:clamp(14px,1.7vw,20px);margin:4px 0;color:#e1ded5}.placeholder-note{z-index:1;color:#a8a69e;font-size:12px;text-align:center;margin:0 15px}.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero-photo:not([hidden])~.hero-vignette{position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,1
+
+/* =========================
+   متغیرهای اصلی
+========================= */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #171818;
+  --surface: #202222;
+  --surface-light: #292b29;
+  --stone: #85847d;
+  --warm: #eeeae1;
+  --gold: #b5a47b;
+  --gold-light: #d4c49b;
+  --muted: #aaa9a2;
+  --line: rgba(222, 215, 197, 0.16);
+
+  font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+}
+
+/* =========================
+   تنظیمات عمومی
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--warm);
+  font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+  line-height: 1.9;
+  direction: rtl;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.container {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/* =========================
+   هدر اصلی
+========================= */
+
+.hero {
+  min-height: 100svh;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  direction: ltr;
+  overflow: hidden;
+  padding: clamp(24px, 6vw, 90px);
+  gap: 5vw;
+  background:
+    radial-gradient(
+      ellipse at 25% 45%,
+      #292a28 0%,
+      #1b1c1b 48%,
+      #151616 100%
+    );
+}
+
+/* =========================
+   بخش عکس پروفایل
+   فقط خود تصویر در این بخش قرار دارد
+========================= */
+
+.hero-image {
+  position: relative;
+  height: min(72vh, 690px);
+  min-height: 370px;
+  overflow: hidden;
+  direction: ltr;
+  border: 1px solid rgba(222, 215, 197, 0.24);
+  background: #252725;
+}
+
+/*
+  مهم:
+  برای جلوگیری از ایجاد دایره و حلقه،
+  هیچ before یا after برای hero-image تعریف نشده است.
+*/
+
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* =========================
+   متن هدر
+========================= */
+
+.hero-copy {
+  direction: rtl;
+  max-width: 560px;
+  padding-inline: 8px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold-light);
+  font-size: 15px;
+  letter-spacing: 0;
+  margin-bottom: 22px;
+}
+
+.eyebrow i {
+  display: block;
+  width: 34px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero-copy h1 {
+  margin: 0 0 28px;
+  color: var(--warm);
+  font-size: clamp(34px, 5vw, 68px);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+/* =========================
+   تاریخ‌ها
+========================= */
+
+.hero-dates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 30px;
+}
+
+.date-item {
+  min-width: 125px;
+  margin: 0;
+}
+
+.date-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.date {
+  display: block;
+  margin-top: 2px;
+  color: #ded6c5;
+  font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+  font-size: clamp(20px, 2.4vw, 30px);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.6;
+  direction: rtl;
+  unicode-bidi: plaintext;
+}
+
+.date-separator {
+  color: var(--gold);
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* =========================
+   لینک پایین هدر
+========================= */
+
+.down-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-top: 8px;
+  color: var(--gold-light);
+  border: 1px solid rgba(181, 164, 123, 0.45);
+  border-radius: 50%;
+  font-size: 25px;
+  line-height: 1;
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.down-link:hover {
+  color: var(--bg);
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  transform: translateY(4px);
+}
+
+/* نوشتهٔ تزئینی خارج از عکس */
+.hero-number {
+  position: absolute;
+  right: clamp(18px, 3vw, 48px);
+  bottom: 24px;
+  color: rgba(238, 234, 225, 0.38);
+  font-size: 13px;
+  letter-spacing: 0;
+  writing-mode: vertical-rl;
+  pointer-events: none;
+}
+
+/* =========================
+   بخش‌های عمومی صفحه
+========================= */
+
+.section {
+  padding: clamp(70px, 9vw, 130px) 0;
+}
+
+.section + .section {
+  border-top: 1px solid var(--line);
+}
+
+.section-header {
+  max-width: 700px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.section-kicker {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--gold-light);
+  font-size: 14px;
+}
+
+.section-title {
+  margin: 0;
+  color: var(--warm);
+  font-size: clamp(27px, 4vw, 42px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.section-description {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* =========================
+   زندگی‌نامه
+========================= */
+
+.biography {
+  background: var(--bg);
+}
+
+.biography-content {
+  width: min(780px, 100%);
+  margin: 0 auto;
+  color: #d5d1c8;
+  font-size: 17px;
+  line-height: 2.3;
+  text-align: right;
+}
+
+.biography-content p {
+  margin: 0 0 22px;
+}
+
+.biography-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================
+   گالری تصاویر
+========================= */
+
+.gallery {
+  background: var(--surface);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-light);
+  border: 1px solid var(--line);
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+/* =========================
+   بخش ویدیوها
+========================= */
+
+.videos {
+  background: var(--bg);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.video-card {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.video-card video {
+  display: block;
+  width: 100%;
+  background: #000;
+}
+
+.video-card figcaption {
+  padding: 14px 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =========================
+   بخش آهنگ‌ها
+========================= */
+
+.audio-section {
+  background: var(--surface);
+}
+
+.audio-list {
+  display: grid;
+  gap: 16px;
+  width: min(780px, 100%);
+  margin: 0 auto;
+}
+
+.audio-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  background: #272927;
+  border: 1px solid var(--line);
+}
+
+.audio-card h3 {
+  margin: 0 0 5px;
+  color: var(--warm);
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.audio-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.audio-card audio {
+  width: min(360px, 100%);
+}
+
+/* =========================
+   پیام پایانی
+========================= */
+
+.closing-message {
+  padding: 80px 20px;
+  background:
+    linear-gradient(
+      180deg,
+      var(--surface) 0%,
+      var(--bg) 100%
+    );
+  text-align: center;
+}
+
+.closing-message p {
+  margin: 0;
+  color: var(--gold-light);
+  font-size: clamp(20px, 3vw, 30px);
+}
+
+/* =========================
+   فوتر
+========================= */
+
+.site-footer {
+  padding: 28px 20px;
+  color: var(--muted);
+  background: #121313;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* =========================
+   عناصر جای‌نگهدار غیرفعال
+=========================
+
+  این کلاس‌ها برای اطمینان پنهان شده‌اند.
+  در HTML جدید نباید داخل hero-image استفاده شوند.
+*/
+
+.media-placeholder,
+.placeholder-mark,
+.placeholder-label,
+.placeholder-note,
+.hero-vignette {
+  display: none !important;
+}
+
+/* =========================
+   واکنش‌گرایی برای تبلت
+========================= */
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 48px 28px 70px;
+    gap: 42px;
+  }
+
+  .hero-image {
+    order: 1;
+    width: min(100%, 620px);
+    height: min(72vh, 600px);
+    min-height: 360px;
+    margin: 0 auto;
+  }
+
+  .hero-copy {
+    order: 2;
+    width: min(100%, 620px);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .eyebrow {
+    justify-content: center;
+  }
+
+  .hero-dates {
+    justify-content: center;
+  }
+
+  .down-link {
+    margin-top: 4px;
+  }
+
+  .hero-number {
+    display: none;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================
+   واکنش‌گرایی برای موبایل
+========================= */
+
+@media (max-width: 700px) {
+  .container {
+    width: min(100% - 28px, 1120px);
+  }
+
+  .hero {
+    padding: 28px 16px 58px;
+    gap: 32px;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: min(88vw, 520px);
+    min-height: 280px;
+  }
+
+  .hero-copy {
+    padding: 0;
+  }
+
+  .hero-copy h1 {
+    margin-bottom: 22px;
+    font-size: clamp(30px, 9vw, 46px);
+  }
+
+  .eyebrow {
+    margin-bottom: 16px;
+    font-size: 14px;
+  }
+
+  .hero-dates {
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+
+  .date-item {
+    min-width: 112px;
+  }
+
+  .date-label {
+    font-size: 13px;
+  }
+
+  .date {
+    font-size: 22px;
+  }
+
+  .date-separator {
+    font-size: 16px;
+  }
+
+  .section {
+    padding: 70px 0;
+  }
+
+  .section-header {
+    margin-bottom: 30px;
+  }
+
+  .section-description {
+    font-size: 15px;
+  }
+
+  .biography-content {
+    font-size: 16px;
+    line-height: 2.15;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .audio-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .audio-card audio {
+    width: 100%;
+  }
+}
+
+/* =========================
+   موبایل‌های کوچک
+========================= */
+
+@media (max-width: 420px) {
+  .hero-image {
+    height: 320px;
+    min-height: 0;
+  }
+
+  .hero-dates {
+    gap: 8px;
+  }
+
+  .date-item {
+    min-width: 100px;
+  }
+
+  .date {
+    font-size: 20px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   کاهش حرکت برای کاربران حساس
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
