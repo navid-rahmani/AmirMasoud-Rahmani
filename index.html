@@ -9,6 +9,9 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="tribute.css">
   <link rel="stylesheet" href="details.css">
+  <link rel="stylesheet" href="biography.css">
+  <link rel="stylesheet" href="memories.css">
+  <script defer src="memories.js"></script>
   <script defer src="album.js"></script>
   <script defer src="tribute.js"></script>
 </head>
@@ -70,32 +73,44 @@
 
 
   <main>
-    <section class="section biography" id="biography">
-      <div class="section-heading"><span class="section-index">۰۱</span><div><p class="eyebrow">روایت یک زندگی</p><h2>زندگی‌نامه</h2></div></div>
-      <div class="biography-copy">
-        <span class="quote-mark" aria-hidden="true">“</span>
-        <p>امیر مسعود رحمانی، عزیز و گرامیِ خانواده و دوستان بود. یاد و خاطرهٔ او در دل کسانی که دوستش داشتند زنده و ماندگار است.</p>
-        <p class="muted">اطلاعات و روایت‌های بیشتر از زندگی ایشان در آینده به این بخش افزوده خواهد شد.</p>
+    <section class="section life-story" id="biography" aria-label="زندگی‌نامه">
+      <div class="story-columns">
+        <header>
+          <small>روایت یک زندگی</small>
+          <h2>امیر مسعود رحمانی</h2>
+          <p>امیر مسعود از همان کودکی مهربان و دلسوز بود. صبر و گذشتش را به یاد داریم و آن‌همه گرمی و محبتی را که در رفتارش بود. شوخ‌طبعی‌اش هم با شیطنتی شیرین همراه بود؛ همان شیطنتی که هنوز با یادش لبخند به لبمان می‌آورد.</p>
+          <p>موتور و موتورسواری را خیلی دوست داشت. بازی‌های کامپیوتری و پلی‌استیشن هم از سرگرمی‌های محبوبش بودند. و اگر از غذای مورد علاقه‌اش بپرسید، جوابش برای ما روشن است: لازانیا!</p>
+        </header>
+        <ol>
+          <li>
+            <h3>چهارسالگی؛ آغاز ژیمناستیک</h3>
+            <p>علاقه‌اش به ورزش از همان سال‌های اول زندگی پیدا بود. تنها چهار سال داشت که ژیمناستیک را شروع کرد.</p>
+          </li>
+          <li>
+            <h3>نوجوانی؛ کشتی و کیک‌بوکسینگ</h3>
+            <p>در نوجوانی کشتی و کیک‌بوکسینگ را به‌صورت حرفه‌ای دنبال کرد. هر شرایطی که پیش می‌آمد، از رفتن به باشگاه نمی‌گذشت.</p>
+          </li>
+          <li>
+            <h3>دوران دانشجویی؛ رؤیای کارگاه کفش</h3>
+            <p>امیر مسعود دانشجوی حسابداری بود و در کار و کاسبی و شناخت بازار استعداد زیادی داشت. آرزویش این بود که روزی کارگاه تولید کفش خودش را راه بیندازد.</p>
+          </li>
+        </ol>
       </div>
+      <p class="story-dedication">امیر مسعود جان، دلمان برای شیطنت‌هایت تنگ شده.</p>
     </section>
 
     <section class="section gallery-section" id="gallery">
-      <div class="section-heading"><span class="section-index">۰۲</span><div><p class="eyebrow">لحظه‌های ماندگار</p><h2>گالری عکس</h2></div></div>
-      <p class="section-intro">تصاویر عزیزتان را در پوشهٔ تصاویر قرار دهید؛ جای‌نگهدارها به‌طور خودکار با عکس‌ها جایگزین می‌شوند.</p>
-      <div class="photo-grid">
-        <figure class="photo-card media-placeholder"><div class="photo-placeholder"><span>✦</span><small>تصویر یادبود</small></div><img src="assets/images/photo-01.jpg" alt="تصویر یادبود" hidden><figcaption>یادگاریِ گرامی</figcaption></figure>
-        <figure class="photo-card media-placeholder"><div class="photo-placeholder"><span>✦</span><small>تصویر یادبود</small></div><img src="assets/images/photo-02.jpg" alt="تصویر یادبود" hidden><figcaption>لحظه‌ای برای همیشه</figcaption></figure>
-        <figure class="photo-card media-placeholder"><div class="photo-placeholder"><span>✦</span><small>تصویر یادبود</small></div><img src="assets/images/photo-03.jpg" alt="تصویر یادبود" hidden><figcaption>به یاد او</figcaption></figure>
-      </div>
+      <div class="section-heading"><span class="section-index">۰۲</span><div><p class="eyebrow">از کودکی تا جوانی</p><h2>آلبوم عکس‌های امیرمسعود</h2></div></div>
+      <div id="frames"></div>
+      <dialog id="memory" aria-label="مرور عکس‌ها"><button aria-label="بستن">×</button><img alt=""><div><button>قبلی</button><span aria-live="polite"></span><button>بعدی</button></div></dialog>
     </section>
 
     <section class="section video-section" id="videos">
       <div class="section-heading"><span class="section-index">۰۳</span><div><p class="eyebrow">صدا و تصویرِ خاطره</p><h2>فیلم‌ها</h2></div></div>
-      <p class="section-intro">ویدئوهای خانوادگی را در پوشهٔ <bdi>assets/videos</bdi> بگذارید.</p>
-      <div class="video-grid">
-        <article class="video-card media-placeholder"><div class="video-placeholder"><span class="play-icon" aria-hidden="true">▶</span><span>فیلمی برای نمایش موجود نیست</span></div><video controls preload="none" aria-label="ویدئوی یادبود" data-src="assets/videos/memory-01.mp4"></video><p>خاطرهٔ تصویری</p></article>
-        <article class="video-card media-placeholder"><div class="video-placeholder"><span class="play-icon" aria-hidden="true">▶</span><span>فیلمی برای نمایش موجود نیست</span></div><video controls preload="none" aria-label="ویدئوی یادبود" data-src="assets/videos/memory-02.mp4"></video><p>لحظه‌ای از زندگی</p></article>
-      </div>
+      <figure class="video-card gym-memory">
+        <video controls playsinline preload="none" poster="assets/videos/gym.jpg" src="assets/videos/gym.mp4" aria-label="تمرین امیرمسعود در باشگاه"></video>
+        <figcaption>امیرمسعود در باشگاه</figcaption>
+      </figure>
     </section>
 
     <section class="section audio-section" id="audio">

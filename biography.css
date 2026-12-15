@@ -1,0 +1,66 @@
+.life-story {
+  max-width: none;
+  background: radial-gradient(ellipse at 85% 28%, #16343d80, transparent 58%), #071721;
+  color: #f6f1e8;
+  font-size: 17px;
+  line-height: 2.1;
+  padding: clamp(38px, 7vw, 94px) 7%;
+  min-height: calc(100svh - 60px);
+  display: grid;
+  align-content: center;
+}
+.life-story * { margin: 0; font-weight: 400; }
+.story-columns {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  gap: 9%;
+}
+.life-story header { align-self: center; }
+.life-story small, .life-story h3, .story-dedication { color: #dfc18a; }
+.life-story small, .story-dedication { display: flex; align-items: center; gap: 16px; }
+.life-story small::before, .story-dedication::before, .story-dedication::after {
+  content: '';
+  width: 52px;
+  height: 1px;
+  background: #c6a56985;
+}
+.life-story h2 { font-size: clamp(32px, 3.4vw, 49px); line-height: 1.65; margin: 16px 0; }
+.life-story header p { font-size: 1.12em; color: #ede8de; }
+.life-story header p + p { margin-top: 1em; }
+.life-story ol { list-style: none; padding: 0; position: relative; }
+.life-story ol::before {
+  content: '';
+  position: absolute;
+  right: 6px;
+  inset-block: 21px 0;
+  width: 1px;
+  background: linear-gradient(#dfc18a99, #dfc18a55 85%, transparent);
+}
+.life-story li { padding-right: 40px; position: relative; }
+.life-story li::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  right: 2px;
+  width: 7px;
+  height: 7px;
+  background: #122733;
+  border: 1px solid #dfc18a;
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px #dfc18a33;
+}
+.life-story li + li { margin-top: 26px; }
+.life-story h3 { font-size: 20px; line-height: 2; }
+.life-story li p { color: #cdd8d9; }
+.story-dedication { margin-top: 58px; justify-content: center; text-align: center; font-size: 18px; }
+.story-dedication::before, .story-dedication::after { flex: 1; max-width: 100px; }
+@media (max-width: 850px) {
+  .story-columns { display: block; max-width: 570px; }
+  .life-story ol { margin-top: 32px; }
+  .life-story li { padding-right: 28px; }
+  .life-story { font-size: 16px; }
+  .story-dedication { font-size: 16px; margin-top: 36px; gap: 8px; }
+  .story-dedication::before, .story-dedication::after { min-width: 12px; }
+}
