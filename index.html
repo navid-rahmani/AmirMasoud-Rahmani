@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="tribute.css">
   <link rel="stylesheet" href="details.css">
   <link rel="stylesheet" href="biography.css">
-  <link rel="stylesheet" href="memories.css">
-  <script defer src="memories.js"></script>
+  <link rel="stylesheet" href="memories.css?v=17">
+  <script defer src="memories.js?v=17"></script>
   <script defer src="album.js"></script>
   <script defer src="tribute.js"></script>
 </head>
@@ -20,7 +20,7 @@
   <header class="hero" id="biography">
     <div class="stars" aria-hidden="true"></div>
     <div class="toolbar">
-      <nav id="links"><a href="#life-story">زندگی‌نامه</a><a href="#gallery">عکس‌ها</a><a href="#videos">فیلم‌ها</a><a href="#audio">آهنگ‌ها</a></nav>
+      <nav id="links"><a href="#life-story">زندگی‌نامه</a><a href="#gallery">عکس‌ها</a><a href="#videos">فیلم‌ها</a><!-- <a href="#audio">آهنگ‌ها</a> --></nav>
       <div class="tools">
         <audio id="song" loop preload="none" src="assets/audio/remember.mp3"></audio>
         <button id="share" aria-label="اشتراک‌گذاری" title="اشتراک‌گذاری"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="M8 10.5l7-4M8 13.5l7 4"/></svg></button>
@@ -66,7 +66,7 @@
       </a>
       </div>
       <label id="level" hidden>بلندی صدا <input id="volume" dir="ltr" type="range" min="0" max="100" value="55"></label>
-      <div id="total" aria-live="polite"></div>
+      <div id="total" hidden aria-live="polite"></div>
     </div>
     <span id="notice" role="status"></span>
   </header>
@@ -114,6 +114,7 @@
       </figure>
     </section>
 
+    <template id="pending-audio">
     <section class="section audio-section" id="audio">
       <div class="section-heading"><span class="section-index">۰۴</span><div><p class="eyebrow">آواهای خاطره</p><h2>آهنگ‌ها</h2></div></div>
       <p class="section-intro">فایل‌های صوتی را در پوشهٔ <bdi>assets/audio</bdi> قرار دهید.</p>
@@ -122,6 +123,7 @@
         <article class="audio-card media-placeholder"><span class="audio-symbol" aria-hidden="true">♫</span><div class="audio-info"><h3>آوای خاطره</h3><p>فایل صوتی هنوز اضافه نشده است</p><audio controls preload="none" data-src="assets/audio/memorial-02.mp3" aria-label="پخش آوای خاطره"></audio></div></article>
       </div>
     </section>
+    </template>
   </main>
   <footer><span class="footer-rule"></span><p>به یاد امیر مسعود رحمانی</p><span>یادش گرامی و نامش جاودان</span></footer>
   <script src="script.js" defer></script>
