@@ -16,10 +16,11 @@
   <script defer src="tribute.js"></script>
 </head>
 <body>
-  <header class="hero" id="top">
+  <!-- The printed QR code links to the hero via #biography. -->
+  <header class="hero" id="biography">
     <div class="stars" aria-hidden="true"></div>
     <div class="toolbar">
-      <nav id="links"><a href="#biography">زندگی‌نامه</a><a href="#gallery">عکس‌ها</a><a href="#videos">فیلم‌ها</a><a href="#audio">آهنگ‌ها</a></nav>
+      <nav id="links"><a href="#life-story">زندگی‌نامه</a><a href="#gallery">عکس‌ها</a><a href="#videos">فیلم‌ها</a><a href="#audio">آهنگ‌ها</a></nav>
       <div class="tools">
         <audio id="song" loop preload="none" src="assets/audio/remember.mp3"></audio>
         <button id="share" aria-label="اشتراک‌گذاری" title="اشتراک‌گذاری"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="M8 10.5l7-4M8 13.5l7 4"/></svg></button>
@@ -57,7 +58,7 @@
       </button>
       <button id="music" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>پخش موسیقی</span>
       </button>
-      <a class="down-link" href="#biography">
+      <a class="down-link" href="#life-story">
         زندگی‌نامه
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <path d="M12 3v17m-7-7 7 7 7-7"/>
@@ -73,7 +74,7 @@
 
 
   <main>
-    <section class="section life-story" id="biography" aria-label="زندگی‌نامه">
+    <section class="section life-story" id="life-story" aria-label="زندگی‌نامه">
       <div class="story-columns">
         <header>
           <small>روایت یک زندگی</small>
