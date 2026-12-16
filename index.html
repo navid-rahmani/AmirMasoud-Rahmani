@@ -6,6 +6,12 @@
   <meta name="theme-color" content="#0b1b24">
   <meta name="description" content="یادبود امیر مسعود رحمانی">
   <title>یادبود امیر مسعود رحمانی</title>
+  <script>
+    // The printed QR points to #biography. Clear it before the browser finds the section.
+    if (location.hash === '#biography') {
+      history.replaceState(history.state, '', location.href.split('#')[0]);
+    }
+  </script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="tribute.css">
   <link rel="stylesheet" href="details.css">
